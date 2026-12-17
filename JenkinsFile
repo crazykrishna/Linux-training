@@ -36,6 +36,7 @@ pipeline {
 				cp index.html style.html script.js /tmp/linux-training
 
 				echo "Deployment Completed ! "
+				'''
 			}			
 		}
 	}
