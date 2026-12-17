@@ -13,30 +13,46 @@ pipeline {
 		
 		stage ('Validate') {
 			steps {
-				sh '''
+				// sh '''
 				
-				echo "Checking Project Files...."
+				// echo "Checking Project Files...."
 
-				test -f index.html
-				test -f style.html
-				test -f script.js
+				// test -f index.html
+				// test -f style.html
+				// test -f script.js
 
-				echo "All required files exits"
+				// echo "All required files exits"
 				
-				'''
+				// '''
+				bat '''
+                    if not exist index.html exit /b 1
+                    if not exist style.css exit /b 1
+                    if not exist script.js exit /b 1
+
+                    echo All required files exist!
+                '''
 			}
 		}
 		stage ('Deploy'){
 			steps {
-				sh '''
-				echo "Deploying Website..."
+				// sh '''
+				// echo "Deploying Website..."
 				
-				mkdir -p /tmp/linux-training
+				// mkdir -p /tmp/linux-training
 				
-				cp index.html style.html script.js /tmp/linux-training
+				// cp index.html style.html script.js /tmp/linux-training
 
-				echo "Deployment Completed ! "
-				'''
+				// echo "Deployment Completed ! "
+				// '''
+				bat '''
+                    if not exist C:\\JenkinsDeployment mkdir C:\\JenkinsDeployment
+
+                    copy /Y index.html C:\\JenkinsDeployment\\
+                    copy /Y style.css C:\\JenkinsDeployment\\
+                    copy /Y script.js C:\\JenkinsDeployment\\
+
+                    echo Deployment completed!
+                '''
 			}			
 		}
 	}
